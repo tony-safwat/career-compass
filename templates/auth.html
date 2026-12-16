@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode=='register' else 'Sign in' }}{% endblock %}
+{% block content %}<section class="form-page"><div class="eyebrow">CAREER COMPASS · {{ role or 'PORTAL'|upper }}</div><h1>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h1><p class="lede small">{% if mode=='register' %}Get a focused workspace for your next career move.{% else %}Sign in to continue to your workspace.{% endif %}</p>
+<form method="post" class="panel form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+{% if mode=='register' and role=='company' %}<label>Company name<input name="company_name" maxlength="160" required autocomplete="organization"></label>{% endif %}
+{% if mode=='register' %}<label>{{ 'Contact name' if role=='company' else 'Full name' }}<input name="name" maxlength="120" required autocomplete="name"></label>{% endif %}
+<label>Email address<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
+<label>Password<input name="password" type="password" minlength="12" required autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}"><small>Minimum 12 characters.</small></label>
+<button class="button full" type="submit">{{ 'Create account' if mode=='register' else 'Sign in' }}</button>
+</form><p class="center">{% if mode=='register' %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New here? <a href="{{ url_for('register',role='candidate') }}">Candidate account</a> · <a href="{{ url_for('register',role='company') }}">Company account</a>{% endif %}</p></section>{% endblock %}

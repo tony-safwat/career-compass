@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Hiring clarity and career growth{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">RECRUITMENT, WITH CONTEXT</p><h1>Better hiring starts with <em>better evidence.</em></h1>
+    <p class="lede">Bring jobs, skills, and structured assessments into one workspace—while giving candidates clear feedback and a direction forward.</p>
+    <div class="actions"><a class="button" href="{{ url_for('register',role='candidate') }}">I’m a candidate <span>→</span></a><a class="button outline" href="{{ url_for('register',role='company') }}">I’m hiring <span>→</span></a></div>
+    <p class="quiet">Local deterministic recommendations · Human review stays in control</p>
+  </div>
+  <div class="hero-card"><div class="flex"><span class="eyebrow">A MORE STRUCTURED REVIEW</span><span class="pill green">Human-led</span></div><h2>Evidence, not guesswork</h2><div class="metric"><span>Role requirements</span><b>Skill-by-skill</b></div><div class="meter"><span></span></div><div class="metric"><span>Assessment</span><b>10 rubric-guided questions</b></div><div class="callout">Scores support review. They do not prove ability or make hiring decisions.</div></div>
+</section>
+<section class="feature-grid"><article><b>01</b><h2>Organize hiring</h2><p>Publish roles, manage an accountable pipeline, and keep private notes within your company.</p></article><article><b>02</b><h2>Understand evidence</h2><p>Review profile claims and assessment answers against explicit criteria, with a human correction trail.</p></article><article><b>03</b><h2>Move forward</h2><p>Help candidates see skill gaps, relevant paths, and concrete practice projects.</p></article></section>
+<section class="cta"><div><span class="eyebrow">A LOCAL-FIRST MVP</span><h2>Make the process clearer for everyone.</h2><p>No facial analysis. No opaque automatic hiring decisions. No external AI service.</p></div><a class="button" href="{{ url_for('jobs') }}">Explore open roles →</a></section>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>{% block title %}Career Compass{% endblock %} · Career Compass</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('landing') }}"><span class="brandmark">↗</span> Career <b>Compass</b></a>
+  {% if viewer %}
+  <nav aria-label="{{ viewer.role|capitalize }} navigation">
+    {% if viewer.role == 'candidate' %}
+      <a href="{{ url_for('candidate_dashboard') }}">Overview</a><a href="{{ url_for('jobs') }}">Explore jobs</a><a href="{{ url_for('career_intelligence') }}">Career intelligence</a><a href="{{ url_for('candidate_profile') }}">Profile</a>
+    {% elif viewer.role == 'company' %}
+      <a href="{{ url_for('recruiter_dashboard') }}">Overview</a><a href="{{ url_for('recruiter_jobs') }}">Jobs & applicants</a><a href="{{ url_for('create_job') }}">Post a job</a>
+    {% else %}<a href="{{ url_for('admin_dashboard') }}">Admin overview</a>{% endif %}
+  </nav>
+  <div class="nav-right"><details class="notifications"><summary aria-label="Notifications">♧{% if notifications|selectattr('read_at','none')|list|length %}<i></i>{% endif %}</summary><div class="notification-pop"><strong>Recent updates</strong>{% for item in notifications %}<a href="{{ item.href }}">{{ item.message }}<small>{{ item.created_at[:16] }} UTC</small></a>{% else %}<p>No notifications yet.</p>{% endfor %}<form method="post" action="{{ url_for('mark_notifications_read') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="link-button">Mark all read</button></form></div></details>
+    <span class="user-label">{{ viewer.name }}</span><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button subtle">Sign out</button></form>
+  </div>
+  {% else %}<div class="nav-right"><a href="{{ url_for('jobs') }}">Browse jobs</a><a class="button subtle" href="{{ url_for('login') }}">Sign in</a><a class="button" href="{{ url_for('register',role='candidate') }}">Get started</a></div>{% endif %}
+</header>
+<main class="shell">
+  {% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flashes" role="status" aria-live="polite">{% for kind,msg in messages %}<div class="flash {{ kind }}">{{ msg }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><span>Career Compass</span><span>Evidence-led. Human-decided.</span><span>Local demo · No external AI processing</span></footer>
+</body></html>
